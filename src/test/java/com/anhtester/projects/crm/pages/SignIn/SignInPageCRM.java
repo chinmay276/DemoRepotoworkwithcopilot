@@ -94,4 +94,17 @@ public class SignInPageCRM extends CommonPageCRM {
         return new DashboardPageCRM();
     }
 
+    // RFC 5321: max email length is 254 chars; submitting a 255-char email should surface a validation error
+    public void signInFailWithEmailMaxLength() {
+        String maxLengthEmail = "a".repeat(243) + "@example.com"; // 255 chars total
+        openWebsite(FrameworkConstants.URL_CRM);
+        clearText(inputEmail);
+        clearText(inputPassword);
+        setText(inputEmail, maxLengthEmail);
+        setText(inputPassword, "anypassword");
+        clickElement(buttonSignIn);
+        waitForPageLoaded();
+        verifyElementVisible(alertErrorMessage, "Expected error for email exceeding max length (254 chars) is NOT displayed.");
+    }
+
 }

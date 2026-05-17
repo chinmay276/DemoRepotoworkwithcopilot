@@ -95,6 +95,19 @@ public class LoginPageCMS extends CommonPageCMS {
         verifyElementVisible(DashboardPage.titleDashboard, "Dashboard page is NOT displayed.");
     }
 
+    // RFC 5321: max email length is 254 chars; submitting a 255-char email should surface a validation error
+    public void loginFailWithEmailMaxLength() {
+        String maxLengthEmail = "a".repeat(243) + "@example.com"; // 255 chars total
+        openLoginPage();
+        sleep(2);
+        setText(inputEmail, maxLengthEmail);
+        setText(inputPassword, "anypassword");
+        clickElement(buttonSubmitLogin);
+        waitForPageLoaded();
+        sleep(1);
+        verifyElementVisible(messageAccDoesNotExist, "Expected error for email exceeding max length (254 chars) is NOT displayed.");
+    }
+
     public CommonPageCMS loginSuccessAdminPage(String email, String password) {
         openWebsite(FrameworkConstants.URL_CMS_ADMIN);
         setText(inputEmail, email);
