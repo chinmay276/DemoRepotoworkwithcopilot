@@ -60,4 +60,9 @@ public class SignInTest extends BaseTest {
 
     }
 
+    @Test(priority = 5, description = "TC05_signInFailWithEmailMaxLength - Issue #2: verify max email length validation")
+    public void signInFailWithEmailMaxLength() {
+        signInPageCRM.signInFailWithEmailMaxLength();
+    }
+
 }

@@ -50,4 +50,9 @@ public class LoginTest extends BaseTest {
 //        excel.setExcelFile(FrameworkConstants.EXCEL_CMS_LOGIN, "Login");
 //        getLoginPageCMS().loginSuccessAdminPage(excel.getCellData(5, "email"), excel.getCellData(5, "password"));
 //    }
+
+    @Test(priority = 7, description = "TC07_LoginFailWithEmailMaxLength - Issue #2: verify max email length validation")
+    public void TC_LoginFailWithEmailMaxLength() {
+        getLoginPageCMS().loginFailWithEmailMaxLength();
+    }
 }
